@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Flashcard Study Tool</title>
+  <link rel="stylesheet" href="./CSS/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Flashcard Study Tool</h1>
+      <nav>
+        <button id="study-btn" class="nav-btn active">Study</button>
+        <button id="progress-btn" class="nav-btn">Progress</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Flashcard Screen -->
+      <section id="flashcard-screen" class="screen active">
+        <div class="flashcard-container">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <div class="card-content" id="card-term"></div>
+              </div>
+              <div class="flashcard-back">
+                <div class="card-content" id="card-definition"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="flip-btn" class="btn secondary">Flip Card</button>
+          <button id="mark-known-btn" class="btn primary">Mark Known</button>
+        </div>
+
+        <div class="counter">
+          Cards remaining: <span id="cards-remaining">0</span>/<span id="total-cards">0</span>
+        </div>
+      </section>
+
+      <!-- Progress Screen -->
+      <section id="progress-screen" class="screen">
+        <h2>Study Progress</h2>
+
+        <div class="progress-stats">
+          <div class="stat">
+            <span class="stat-value" id="known-count">0</span>
+            <span class="stat-label">Cards Known</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="remaining-count">0</span>
+            <span class="stat-label">Cards Remaining</span>
+          </div>
+        </div>
+
+        <div class="completed-section">
+          <h3>Completed Terms</h3>
+          <div id="completed-list" class="completed-list"></div>
+        </div>
+
+        <div class="progress-controls">
+          <button id="reset-btn" class="btn destructive">Reset Progress</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS modules -->
+  <script src="./JS/app.js"></script>
+  <script src="./JS/dom.js"></script>
+  <script src="./JS/event.js"></script>
+  <script src="./JS/flashcard.js"></script>
+  <script src="./JS/logic.js"></script>
+  <script src="./JS/storage.js"></script>
+</body>
+</html>
